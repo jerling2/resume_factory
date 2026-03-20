@@ -1,0 +1,201 @@
+\documentclass[letterpaper,10pt]{article}
+
+% --- Packages for formatting and symbols ---
+\usepackage[empty]{fullpage}      % Clean margins
+\usepackage{titlesec}             % Section formatting
+\usepackage{xcolor}               % For \color
+\usepackage{enumitem}             % List customizations
+\usepackage[hidelinks]{hyperref}  % URLs without color
+\usepackage{fancyhdr}             % Header/footer customization
+\usepackage{lastpage}
+\usepackage{fontawesome5}         % FontAwesome icons
+\usepackage{ragged2e}             % Text alignment
+\usepackage{newpxtext}            % Professional font
+\usepackage{ulem}                 % for \uline
+\usepackage[T1]{fontenc}
+\usepackage{needspace}            % To prevent page breaks in blocks
+
+
+% --- Page and text formatting ---
+\usepackage[margin=0.45in]{geometry}  % 0.45in margins
+\linespread{1.0}                      % Normal line spacing
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0in}
+\setlength{\footskip}{5pt}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+
+
+% --- Header and footer (empty) ---
+\pagestyle{empty}
+
+% --- Section formatting ---
+\titleformat{\section}{
+  \vspace{-2pt}\scshape\raggedright\Large
+}{}{0em}{}[\color{black}\titlerule\vspace{-5pt}]
+
+% --- Custom list environment for item margin ---
+\newenvironment{itemmargin}{
+  \begin{list}{}{
+    \setlength{\leftmargin}{0.125in}
+    \setlength{\rightmargin}{0.25in}
+    \setlength{\listparindent}{0pt}
+    \setlength{\itemindent}{0pt}
+    \setlength{\parsep}{0pt}
+  }
+}{
+  \end{list}
+}
+
+% --- Custom commands for headings and items ---
+\newcommand{\cvitem}[1]{\item\small{#1}}
+\newcommand{\cvheading}[4]{
+  \vspace{-2pt}\item
+  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \small#3 & \small #4 \\
+  \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\cvheadingline}[2]{
+  \vspace{-2pt}\item
+  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+  \textbf{#1} & #2 \\
+  \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\cvheadingstart}{\begin{itemize}[leftmargin=0in, label={}]}
+\newcommand{\cvheadingend}{\end{itemize}}
+
+
+
+% --- Item list (with custom margin) ---
+\newcommand{\cvitemstart}{\begin{itemmargin}\item[]\begin{itemize}[label=\textopenbullet]\justifying}
+\newcommand{\cvitemend}{\end{itemize}\end{itemmargin}}
+
+% --- Project section header, styled smaller than \section but larger than \resumeItem ---
+% Usage: \projectgroup{My Section Title}
+% \section uses \large, \resumeItem uses \small, so we use \normalsize for middle ground
+\newcommand{\projectgroup}[1]{%
+  \vspace{10pt}%
+  {\color{black}\scshape\raggedright\normalsize #1}%
+  \par\vspace{2pt}\hrule\vspace{-5pt}%
+  \vspace{10pt}%
+}
+
+% --- Project entry: two-column layout, matching experience entries ---
+% Usage: \resumeProject{Title}{RightSide}{bullets}
+\newcommand{\resumeProject}[3]{%
+  \cvheadingstart
+    \cvheading{#1}{#2}{}{}
+    \cvitemstart
+      #3
+    \cvitemend
+  \cvheadingend
+  \vspace{-10pt}%
+}
+
+% --- Project bullet list macros (identical to experience bullets) ---
+\newcommand{\resumeItem}[1]{\cvitem{#1}}
+
+\begin{document}
+
+% =============================================================================
+% This resume was designed by Joseph Erlinger. The experience, bullet points,
+% company names, and dates have been replaced with fabricated content generated
+% by Claude Code for educational purposes. Please use your own real experience.
+% =============================================================================
+
+% === Header/Contact Info ===
+\begin{center}
+    {\LARGE \textbf{Your Name} \large\textbar\ City, State}\\
+    \vspace{0.1cm}\small
+    \href{mailto:your.email@example.com}{your.email@example.com}
+    $\ \diamond\ $
+    \href{tel:+10000000000}{(000) 000-0000}\\
+    \href{https://www.linkedin.com/in/yourprofile}{linkedin.com/in/yourprofile}
+    $\ \diamond\ $
+    \href{https://github.com/yourusername}{github.com/yourusername}
+\end{center}
+\vspace{-1cm}
+
+% === Education ===
+\section{Education}
+\cvheadingstart
+  \cvheading
+    {State University}{City, State}
+    {B.S, Computer Science $|$ GPA: 3.X}{MM/YYYY - MM/YYYY}
+\cvheadingend
+\vspace{-8pt}
+
+% === Skills ===
+\section{Skills}
+  \cvitemstart
+    \cvitem{\textbf{Languages}:\; Language A,\; Language B,\; Language C,\; Language D}
+    \vspace{-2pt}
+    \cvitem{\textbf{Tools \& Platforms}:\; Cloud Platform (Service 1,\; Service 2,\; Service 3),\; Version Control,\; Debugger,\; Profiler}
+    \vspace{-2pt}
+    \cvitem{\textbf{Frameworks}:\; Framework A,\; Framework B}
+    \vspace{-2pt}
+    \cvitem{\textbf{Concepts}:\; Multithreading,\; IPC,\; REST APIs,\; ETL Pipelines}
+    \vspace{-2pt}
+  \cvitemend
+\vspace{-10pt}
+
+% === Experience ===
+% NOTE: This section was written by Claude Code as a placeholder. Please replace with your own experience.
+\section{Experience}
+\cvheadingstart
+  \cvheading
+    {\normalfont\textbf{Company A} --- \small Large tech company.}{City, State}
+    {Software Engineer II}{MM/YYYY --- MM/YYYY}
+  \cvitemstart
+    \cvitem{Designed and shipped a high-traffic microservice handling over 50,000 requests per day, reducing average API response time by 35\% through query optimization and caching.}
+    \cvitem{Led migration of a monolithic authentication service to a distributed OAuth2 architecture, improving system reliability and enabling single sign-on across four internal products.}
+    \cvitem{Collaborated with product and design teams in an agile environment to deliver three major feature releases on schedule, each serving millions of end users.}
+    \cvitem{Mentored two junior engineers through code reviews and pair programming sessions, accelerating their onboarding and improving team-wide code quality standards.}
+    \cvitem{Automated the CI/CD pipeline using GitHub Actions, reducing deployment time from 45 minutes to under 10 minutes and eliminating a class of manual release errors.}
+  \cvitemend
+\cvheadingend
+\vspace{-10pt}
+\cvheadingstart
+  \cvheading
+    {\normalfont\textbf{Company B} --- \small Small tech company.}{City, State (Remote)}
+    {Software Developer}{MM/YYYY --- MM/YYYY}
+  \cvitemstart
+    \cvitem{Built and maintained full-stack features across a React frontend and Node.js backend, delivering improvements that increased user engagement by 20\% quarter-over-quarter.}
+    \cvitem{Designed a PostgreSQL schema and wrote optimized queries to support a new reporting module, cutting dashboard load times in half for the primary customer segment.}
+    \cvitem{Integrated third-party payment and notification APIs, enabling the company's first paid subscription tier and contributing directly to the initial revenue milestone.}
+  \cvitemend
+\cvheadingend
+\vspace{-10pt}
+
+% === Leadership ===
+% NOTE: This section was written by Claude Code as a placeholder. Please replace with your own experience.
+\section{Leadership}
+\cvheadingstart
+  \cvheading
+    {Organization Name}{City, State}
+    {Project Manager}{MM/YYYY - MM/YYYY}
+  \cvitemstart
+    \cvitem{Managed end-to-end delivery of a cross-functional software project with a team of eight engineers, coordinating sprint planning, stakeholder updates, and risk mitigation to ship on time and under budget.}
+    \cvitem{Established a project tracking process using agile methodologies, increasing on-time delivery rate from 60\% to 90\% across quarterly milestones.}
+    \cvitem{Facilitated weekly standups and retrospectives, fostering a culture of accountability and continuous improvement that reduced recurring blockers by 40\%.}
+  \cvitemend
+\cvheadingend
+\vspace{-10pt}
+
+% === Selected Projects ===
+% NOTE: This section was written by Claude Code as a placeholder. Please replace with your own experience.
+\section{Selected Project}
+\resumeProject{Your Incredible, Amazing, Possibly Award-Winning Project}{}{
+  \vspace{-15pt}
+  \resumeItem{Conceived and single-handedly architected a project so elegant that senior engineers allegedly wept at the first code review — leveraged cutting-edge algorithms and a can-do attitude to solve a problem nobody else thought to solve.}
+  \resumeItem{Optimized critical path performance to speeds described by peers as ``unreasonably fast,'' achieving benchmark results that made the profiler question its own accuracy.}
+  \resumeItem{Delivered a robust, well-documented, zero-bug codebase (results may vary) that future contributors called ``the nicest repo I have ever seen'' — twice.}
+}
+\vspace{-20pt}
+
+
+
+
+\end{document}
